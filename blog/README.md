@@ -13,7 +13,7 @@ The file holds full meta tags (title, description, canonical, Open Graph, Twitte
 | Meta description | PPF stops rock chips; ceramic coating adds gloss and easy washing. A Kelowna installer explains the difference and when to combine both. |
 | Featured image alt | Drew's Autosports technician installing clear paint protection film on a front bumper in a Kelowna detailing studio |
 
-Note: the Blogs collection currently has no meta title / meta description fields; the template uses the post Name as the title. Add those fields (as the Services collection has) to use the meta title above, and paste the JSON-LD into the template's custom code.
+The Blogs collection has **Meta Title** (`meta-title-2`) and **Meta Description** (`meta-description-2`) fields. The Blogs Template binds `<title>` and `<meta name="description">` to them, so fill both for every post. The meta title must differ from the post Name. Paste the JSON-LD into the template's custom code.
 
 ### Before publishing
 | Item | What's needed | Notes |
@@ -61,3 +61,27 @@ The site's global `a` style has no underline and uses #ddd, the same as body tex
 
 ## Shop address update (November 20, 2026)
 Confirmed address: Unit 19 - 2550 Acland Rd, Kelowna, BC, V1X 7L4. Updated in the CTA line and LocalBusiness schema (`postalCode`) of `how-to-wash-your-car-at-home.html` and `does-detailing-increase-car-value.html`, and in both live Webflow Blogs items (republished November 20, 2026).
+
+## Webflow CMS rules (from the SE Ranking audit, Nov 2026)
+
+The audit flagged **Multiple H1 tags**, **Identical Title and H1** and **Alt text missing**. Root causes and the rules that prevent them:
+
+| Audit issue | Root cause | Rule |
+|---|---|---|
+| Multiple H1 tags (all blog posts) | The Blogs Template renders the CMS **Name** as the page `<h1>`, and every post's **Article** rich text also started with its own `<h1>` | The Article field never contains `<h1>`. Start with the intro paragraph; use `<h2>`/`<h3>` for sections |
+| Identical Title and H1 (all blog posts) | The template's SEO title was bound to **Name**, the same value as the H1 | The template's SEO title binds to **Meta Title**. Every post needs a Meta Title that differs from its Name |
+| Alt text missing (every page) | Site assets (pulse dot, header logo, home and location images) and CMS image fields (Services thumbnail and secondary image, Galleries main, older blog images) were uploaded with no alt text; image elements fall back to the asset's alt and rendered `alt=""` | Set alt text when uploading any asset, and fill the alt on every CMS image field |
+
+Before pasting an article into the CMS, check it:
+
+```bash
+python3 tools/check_cms_article.py blog/<article>.html
+```
+
+The checker reads the content after the `<header>` block (the part that goes into the Article field). It fails if that content has an `<h1>`, or if any `<img>` has an empty or placeholder alt.
+
+### Fixes applied in Webflow (November 30, 2026)
+- **H1:** Removed the leading `<h1>` from the Article field of all 8 Blogs items. The template's Name heading is now the only H1 on each post.
+- **Title vs H1:** Added Blogs fields Meta Title (`meta-title-2`) and Meta Description (`meta-description-2`), filled them for all 8 posts, and bound the Blogs Template SEO title and description to them. The description was previously one hardcoded sentence shared by every post.
+- **Alt text:** Set alt text on site assets `pulse-dot-animated.svg`, `DA-Logo (2) 1.png`, `Overlay+Image (1).png` and `Image.png`. Filled the alt on Services Image Thumbnail and Secondary Image (5 items), Galleries Main (6 items) and the 3 older blog featured images.
+- Published the site and all edited CMS items.
