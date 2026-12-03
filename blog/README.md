@@ -13,7 +13,7 @@ The file holds full meta tags (title, description, canonical, Open Graph, Twitte
 | Meta description | PPF stops rock chips; ceramic coating adds gloss and easy washing. A Kelowna installer explains the difference and when to combine both. |
 | Featured image alt | Drew's Autosports technician installing clear paint protection film on a front bumper in a Kelowna detailing studio |
 
-Note: the Blogs collection currently has no meta title / meta description fields; the template uses the post Name as the title. Add those fields (as the Services collection has) to use the meta title above, and paste the JSON-LD into the template's custom code.
+The Blogs collection has **Meta Title** (`meta-title-2`) and **Meta Description** (`meta-description-2`) fields. The Blogs Template binds `<title>` and `<meta name="description">` to them, so fill both for every post. The meta title must differ from the post Name. Paste the JSON-LD into the template's custom code.
 
 ### Before publishing
 | Item | What's needed | Notes |
@@ -26,9 +26,69 @@ Note: the Blogs collection currently has no meta title / meta description fields
 | Related reading | Link "Maintaining Your Ceramic Coating" and "Spray Ceramic vs Professional Ceramic" once live | Internal linking |
 | External links | Confirm XPEL, CARFAX Canada, DriveBC, Wikipedia URLs resolve | Could not be checked from the build environment |
 
+## how-to-wash-your-car-at-home.html — publish date: November 19, 2026
+
+Holds full meta tags plus four JSON-LD blocks (Article, HowTo, FAQPage, AutoBodyShop/LocalBusiness) and the article body inside `<article>`. Client never confirmed the byline, first-hand note, shop-specific mistake or photos, so those were removed; the byline reads "the Drew's Autosports detailing team". Unpublished related posts (Maintaining Your Ceramic Coating, How Detailing Keeps Up Vehicle Value) were swapped for existing posts.
+
+### Webflow setup
+| Field | Value |
+|---|---|
+| CMS Name | How to Properly Wash Your Car at Home (Without Scratching the Paint) |
+| Slug | `how-to-wash-your-car-at-home` |
+| Meta title | How to Wash Your Car at Home Without Scratches \| Kelowna |
+| Meta description | A Kelowna detailer's step-by-step guide to washing your car at home: the two-bucket method, the right tools, drying without swirls, and local water rules. |
+| Featured image alt | Two wash buckets with grit guards and a microfiber mitt beside a black SUV in a Kelowna driveway |
+
+**Published to Webflow CMS on November 19, 2026** (Blogs item `6aff2a6fd94f9a331af09b19`). No car-wash photo existed in the asset library, so the featured image is the existing black Porsche on the wet studio floor, alt: "Glossy black Porsche on a freshly washed detailing-studio floor at Drew's Autosports in Kelowna". Swap in a two-bucket photo (and the draft's alt text) when one is available.
+
+## does-detailing-increase-car-value.html — publish date: November 20, 2026
+
+Holds full meta tags plus three JSON-LD blocks (Article, FAQPage, AutoBodyShop/LocalBusiness) and the article body inside `<article>`. Client never confirmed the following, so they were removed: author byline (now "the Drew's Autosports detailing team"), the XPEL dealership-survey stat, the Okanagan weather first-hand section and customer example, the pre-sale pricing FAQ, and photo placeholders. Related reading now links the two live posts.
+
+### Webflow setup
+| Field | Value |
+|---|---|
+| CMS Name | How Detailing Keeps Up Your Vehicle's Value (and Gets You More at Trade-In) |
+| Slug | `does-detailing-increase-car-value` |
+| Meta title | Does Detailing Increase Car Value? Kelowna Guide |
+| Meta description | Condition is one of the biggest factors in trade-in and resale value. Learn how regular detailing, paint correction and protection keep your car worth more. |
+| Featured image alt | Before and after of a faded SUV hood restored by paint correction at Drew's Autosports in Kelowna |
+
+**Published to Webflow CMS on November 19, 2026** (Blogs item `6aff2bedfb6b306618d6a2cc`). No before/after photo existed, so the featured image is the existing white Porsche 911 photo, alt: "Glossy white Porsche 911 with clean, swirl-free paint parked beside autumn trees". Swap in a before/after photo (and the draft's alt text) when available.
+
+## Blog template link styling (November 19, 2026)
+The site's global `a` style has no underline and uses #ddd, the same as body text, so links in posts looked like plain text. A `<style>` block in the Blogs Template page head now gives `.w-richtext a` the brand blue (#4a78d8) with an underline. Published with a full site publish on November 19, 2026.
+
+## Shop address update (November 20, 2026)
+Confirmed address: Unit 19 - 2550 Acland Rd, Kelowna, BC, V1X 7L4. Updated in the CTA line and LocalBusiness schema (`postalCode`) of `how-to-wash-your-car-at-home.html` and `does-detailing-increase-car-value.html`, and in both live Webflow Blogs items (republished November 20, 2026).
+
+## Webflow CMS rules (from the SE Ranking audit, Nov 2026)
+
+The audit flagged **Multiple H1 tags**, **Identical Title and H1** and **Alt text missing**. Root causes and the rules that prevent them:
+
+| Audit issue | Root cause | Rule |
+|---|---|---|
+| Multiple H1 tags (all blog posts) | The Blogs Template renders the CMS **Name** as the page `<h1>`, and every post's **Article** rich text also started with its own `<h1>` | The Article field never contains `<h1>`. Start with the intro paragraph; use `<h2>`/`<h3>` for sections |
+| Identical Title and H1 (all blog posts) | The template's SEO title was bound to **Name**, the same value as the H1 | The template's SEO title binds to **Meta Title**. Every post needs a Meta Title that differs from its Name |
+| Alt text missing (every page) | Site assets (pulse dot, header logo, home and location images) and CMS image fields (Services thumbnail and secondary image, Galleries main, older blog images) were uploaded with no alt text; image elements fall back to the asset's alt and rendered `alt=""` | Set alt text when uploading any asset, and fill the alt on every CMS image field |
+
+Before pasting an article into the CMS, check it:
+
+```bash
+python3 tools/check_cms_article.py blog/<article>.html
+```
+
+The checker reads the content after the `<header>` block (the part that goes into the Article field). It fails if that content has an `<h1>`, or if any `<img>` has an empty or placeholder alt.
+
+### Fixes applied in Webflow (November 30, 2026)
+- **H1:** Removed the leading `<h1>` from the Article field of all 8 Blogs items. The template's Name heading is now the only H1 on each post.
+- **Title vs H1:** Added Blogs fields Meta Title (`meta-title-2`) and Meta Description (`meta-description-2`), filled them for all 8 posts, and bound the Blogs Template SEO title and description to them. The description was previously one hardcoded sentence shared by every post.
+- **Alt text:** Set alt text on site assets `pulse-dot-animated.svg`, `DA-Logo (2) 1.png`, `Overlay+Image (1).png` and `Image.png`. Filled the alt on Services Image Thumbnail and Secondary Image (5 items), Galleries Main (6 items) and the 3 older blog featured images.
+- Published the site and all edited CMS items.
+
 ## ceramic-coating-cost-kelowna.html — publish date: December 3, 2026
 
-December blog post 1 of 2. Same structure as above: full meta tags plus Article, FAQPage and AutoBodyShop/LocalBusiness JSON-LD (with `priceRange` "$1,200+" and starting prices for each service).
+December post 1 of 2. Holds full meta tags plus three JSON-LD blocks (Article, FAQPage, AutoBodyShop/LocalBusiness with `priceRange` "$1,200+" and starting prices per service) and the article body. Byline: Drew, Owner, Master Certified Ceramic Coating Installer. Unconfirmed items were removed before publishing: per-package starting prices (the package list shows prep and studio time only), the financing FAQ, the "What We See in the Shop" first-hand section and photo, and the mention of the unpublished spray vs professional ceramic guide.
 
 ### Webflow setup
 | Field | Value |
@@ -37,21 +97,19 @@ December blog post 1 of 2. Same structure as above: full meta tags plus Article,
 | Slug | `ceramic-coating-cost-kelowna` |
 | Meta title | Ceramic Coating Cost in Kelowna: 2026 Price Guide |
 | Meta description | How much is ceramic coating in Kelowna? Packages start at $1,200. A certified installer explains what drives the price, what's included, and what to avoid. |
-| Featured image alt | Drew's Autosports installer applying ceramic coating to a black SUV hood in a climate-controlled Kelowna studio |
+| Featured image alt | Black Chevrolet Silverado with a fresh ceramic coating in the Drew's Autosports detailing studio in Kelowna |
 
-### Before publishing
-| Item | What's needed | Notes |
-|---|---|---|
-| Package prices | Starting price for Silver, Gold, Platinum and OMG | $1,200, $399 and $1,400 verified on GBP; per-tier prices still needed |
-| Package warranty | Years of protection per package | Homepage FAQs conflict; not used in this draft |
-| Financing | Yes or no | If yes, write the answer and add it to the FAQPage schema; if no, delete the FAQ (it is already left out of the schema) |
-| First-hand section | Drew's paragraph + before/after photo | Placeholder in "What We See in the Shop" |
-| Featured image | Upload and replace `og:image` / `twitter:image` / `<img>` URL | Placeholder path used for now |
-| Related reading | Link "Spray Ceramic vs Professional Ceramic" and "Maintaining Your Ceramic Coating" once live | Link to Dec post 2 is already in place; it will 404 until that post is live |
+**Published to Webflow CMS on December 3, 2026** (Blogs item `6b11a525ea6a9d6445a7ca31`). Tables were converted to bulleted lists for the rich-text field. No photo of a coating being applied to an SUV hood existed, so the featured image is the existing black Silverado studio photo (the same image as the PPF vs Ceramic post). Swap in the draft's photo when available.
 
-## best-ceramic-coating-kelowna.html — publish date: [TBD]
+### Still to add when confirmed
+- Starting price for Silver, Gold, Platinum and OMG; years of protection per package.
+- Financing FAQ (add to the FAQPage schema too) if Drew's offers it.
+- Drew's first-hand paragraph + before/after photo.
+- Link the spray vs professional ceramic and maintenance guides once live.
 
-December blog post 2 of 2. Article, FAQPage and AutoBodyShop/LocalBusiness JSON-LD (with `aggregateRating`).
+## best-ceramic-coating-kelowna.html — publish date: December 3, 2026
+
+December post 2 of 2. Holds full meta tags plus three JSON-LD blocks (Article, FAQPage, AutoBodyShop/LocalBusiness) and the article body. Unconfirmed items were removed before publishing: the Google review count (copy now says "5.0 rating on Google"; `aggregateRating` was dropped because it needs a count), the first-hand section and photo, and the optional coating brand. The aftercare point links the live home-wash guide instead of the unpublished maintenance guide.
 
 ### Webflow setup
 | Field | Value |
@@ -62,15 +120,8 @@ December blog post 2 of 2. Article, FAQPage and AutoBodyShop/LocalBusiness JSON-
 | Meta description | Searching for the best ceramic coating in Kelowna? A certified installer shares 8 things to check before you book, questions to ask, and red flags. |
 | Featured image alt | Freshly ceramic coated vehicle reflecting studio lights inside Drew's Autosports in Kelowna |
 
-### Before publishing
-| Item | What's needed | Notes |
-|---|---|---|
-| Publish date | Replace every `[YYYY-MM-DD]` / `[publish date]` | Meta tags, Article schema, byline |
-| Google review count | Current count | Replace `[180+ confirm current count]`, `[180+]` and schema `reviewCount` (must be a number) |
-| Coating brand | Optional | Add to the "best brand" FAQ and its schema answer |
-| First-hand section | Drew's paragraph + photo | Placeholder in "What We See in the Shop" |
-| Featured image | Upload and replace image URLs | Placeholder path used for now |
-| Location pages | Confirm `/locations/naramata`, `/oliver`, `/osoyoos` exist | Not used by earlier posts |
-| Related reading | Link "Ceramic coating maintenance guide" and "Spray Ceramic vs Professional Ceramic" once live | |
+**Published to Webflow CMS on December 3, 2026** (Blogs item `6b11a54093f7795c40c93ce3`). Featured image is the existing teal coated-panel studio photo. Tables were converted to bulleted lists.
 
-Note: Google doesn't show review stars for a business's own `aggregateRating` on its own site (self-serving reviews), so the rating markup is harmless but won't produce stars in search results.
+### Still to add when confirmed
+- Current Google review count (copy and, if wanted, `aggregateRating` with a numeric `reviewCount`; Google won't show stars for self-serving ratings either way).
+- Drew's first-hand paragraph + photo; coating brand (optional).
