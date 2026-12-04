@@ -1,5 +1,17 @@
 # Blog articles
 
+## Publishing calendar (bi-weekly, rescheduled December 4, 2026)
+
+| Date | Post | File | Status |
+|---|---|---|---|
+| December 8, 2026 | How Detailing Keeps Up Your Vehicle's Value | `does-detailing-increase-car-value.html` | Written; repo dates moved from Nov 20, 2026 |
+| December 22, 2026 | How to Maintain Your Ceramic Coating: Owner's Guide | — | Not written yet |
+| January 5, 2027 | Spray Ceramic vs Professional Ceramic Coating: What's the Real Difference? | — | Not written yet |
+| January 19, 2027 | How Much Does Ceramic Coating Cost in Kelowna? (2026 Price Guide) | `ceramic-coating-cost-kelowna.html` | Written; repo dates moved from Dec 3, 2026 |
+| February 2, 2027 | Best Ceramic Coating in Kelowna: 8 Things to Check Before You Book | `best-ceramic-coating-kelowna.html` | Written; repo dates moved from Dec 3, 2026 |
+
+The three written posts are already live in Webflow CMS with their old dates (see each post's notes below). The repo HTML (`article:published_time`, `datePublished`, byline `<time>`) now carries the new dates; the live Webflow items have not been changed.
+
 ## ppf-vs-ceramic-coating-kelowna.html — publish date: November 12, 2026
 
 The file holds full meta tags (title, description, canonical, Open Graph, Twitter) and three JSON-LD schema blocks (Article, FAQPage, AutoBodyShop/LocalBusiness), plus the article body inside `<article>`.
@@ -41,7 +53,7 @@ Holds full meta tags plus four JSON-LD blocks (Article, HowTo, FAQPage, AutoBody
 
 **Published to Webflow CMS on November 19, 2026** (Blogs item `6aff2a6fd94f9a331af09b19`). No car-wash photo existed in the asset library, so the featured image is the existing black Porsche on the wet studio floor, alt: "Glossy black Porsche on a freshly washed detailing-studio floor at Drew's Autosports in Kelowna". Swap in a two-bucket photo (and the draft's alt text) when one is available.
 
-## does-detailing-increase-car-value.html — publish date: November 20, 2026
+## does-detailing-increase-car-value.html — publish date: December 8, 2026 (rescheduled from November 20, 2026)
 
 Holds full meta tags plus three JSON-LD blocks (Article, FAQPage, AutoBodyShop/LocalBusiness) and the article body inside `<article>`. Client never confirmed the following, so they were removed: author byline (now "the Drew's Autosports detailing team"), the XPEL dealership-survey stat, the Okanagan weather first-hand section and customer example, the pre-sale pricing FAQ, and photo placeholders. Related reading now links the two live posts.
 
@@ -86,9 +98,9 @@ The checker reads the content after the `<header>` block (the part that goes int
 - **Alt text:** Set alt text on site assets `pulse-dot-animated.svg`, `DA-Logo (2) 1.png`, `Overlay+Image (1).png` and `Image.png`. Filled the alt on Services Image Thumbnail and Secondary Image (5 items), Galleries Main (6 items) and the 3 older blog featured images.
 - Published the site and all edited CMS items.
 
-## ceramic-coating-cost-kelowna.html — publish date: December 3, 2026
+## ceramic-coating-cost-kelowna.html — publish date: January 19, 2027 (rescheduled from December 3, 2026)
 
-December post 1 of 2. Holds full meta tags plus three JSON-LD blocks (Article, FAQPage, AutoBodyShop/LocalBusiness with `priceRange` "$1,200+" and starting prices per service) and the article body. Byline: Drew, Owner, Master Certified Ceramic Coating Installer. Unconfirmed items were removed before publishing: per-package starting prices (the package list shows prep and studio time only), the financing FAQ, the "What We See in the Shop" first-hand section and photo, and the mention of the unpublished spray vs professional ceramic guide.
+January post 2 of 2. Holds full meta tags plus three JSON-LD blocks (Article, FAQPage, AutoBodyShop/LocalBusiness with `priceRange` "$1,200+" and starting prices per service) and the article body. Byline: Drew, Owner, Master Certified Ceramic Coating Installer. Unconfirmed items were removed before publishing: per-package starting prices (the package list shows prep and studio time only), the financing FAQ, the "What We See in the Shop" first-hand section and photo, and the mention of the unpublished spray vs professional ceramic guide.
 
 ### Webflow setup
 | Field | Value |
@@ -107,9 +119,9 @@ December post 1 of 2. Holds full meta tags plus three JSON-LD blocks (Article, F
 - Drew's first-hand paragraph + before/after photo.
 - Link the spray vs professional ceramic and maintenance guides once live.
 
-## best-ceramic-coating-kelowna.html — publish date: December 3, 2026
+## best-ceramic-coating-kelowna.html — publish date: February 2, 2027 (rescheduled from December 3, 2026)
 
-December post 2 of 2. Holds full meta tags plus three JSON-LD blocks (Article, FAQPage, AutoBodyShop/LocalBusiness) and the article body. Unconfirmed items were removed before publishing: the Google review count (copy now says "5.0 rating on Google"; `aggregateRating` was dropped because it needs a count), the first-hand section and photo, and the optional coating brand. The aftercare point links the live home-wash guide instead of the unpublished maintenance guide.
+February post 1. Holds full meta tags plus three JSON-LD blocks (Article, FAQPage, AutoBodyShop/LocalBusiness) and the article body. Unconfirmed items were removed before publishing: the Google review count (copy now says "5.0 rating on Google"; `aggregateRating` was dropped because it needs a count), the first-hand section and photo, and the optional coating brand. The aftercare point links the live home-wash guide instead of the unpublished maintenance guide.
 
 ### Webflow setup
 | Field | Value |
