@@ -19,7 +19,10 @@ Hero (background photo) → five service sections (alternating image/copy, price
 
 Removed from the old page: "Osoyoos's Best", "Limited spots this month", "Kelowna's most trusted", and the "decade-lasting" meta claim.
 
-### Before publishing (do not publish a bracket)
+### Repo page status
+`osoyoos.html` now matches the published Webflow wording: no brackets, and the unconfirmed stats strip and placeholder review cards are removed. The checklist below is kept as the list of facts to confirm with Drew.
+
+### Facts to confirm (originally "Before publishing")
 Every unconfirmed value is wrapped in `<span class="tbc">[…]</span>` and shows highlighted in orange. Fill or remove each one, including the copies in the FAQPage JSON-LD.
 
 | Item | What's needed |
