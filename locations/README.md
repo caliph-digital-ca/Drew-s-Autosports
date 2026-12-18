@@ -40,7 +40,7 @@ NAP block must match the Google Business Profile exactly: Drew's Autosports · U
 
 ## Webflow implementation (Locations CMS template)
 
-The draft is also built in Webflow on the shared **Locations Template**. It is staged in the Designer and has **not been published**. Backup taken first: "Before Osoyoos location page rebuild (Dec 18, 2026)".
+The draft is also built in Webflow on the shared **Locations Template**. **Published on Dec 18, 2026** (full-site publish to drewsautosports.com and www). Backup taken first: "Before Osoyoos location page rebuild (Dec 18, 2026)".
 
 ### How it works
 Two new Switch fields on each Locations item control the layout:
@@ -58,10 +58,18 @@ Two new Switch fields on each Locations item control the layout:
 
 To give another town the new layout, fill its service, booking, trust, FAQ and related fields and switch it over.
 
-### Still to do in Webflow before publishing
-- Resolve every `[bracket]` in the Osoyoos CMS fields: hero location line, service 4 body (self-healing), service 5 body and price ($75/ft?), booking body ([X days]), FAQ body ([2 hours], [X days], mobile installs).
+### Published wording (brackets removed, not confirmed)
+Before publishing, each unconfirmed fact was taken out of the copy rather than guessed:
+
+| Was | Now live | When Drew confirms |
+|---|---|---|
+| about [2 hours] up Highway 97 (hero, FAQ) | "a straight drive up Highway 97" / "north on Highway 97" | add the drive time back |
+| [X days] (booking step 3, FAQ) | "Timing depends on the service and your vehicle. We'll tell you exactly how long before you book." | add the day counts |
+| clear [self-healing] film | "a clear film" | add "self-healing" if true |
+| from $75 [/ft?] (boat price badge + list) | "From $75" | add "/ft" if per foot |
+| [no mobile installs] (FAQ) | removed | add the line if confirmed |
+
+### Still open
 - The CTA heading "Ready to protect your vehicle from the Osoyoos sun?" is static text. It only shows on custom pages, so make it a CMS field before turning a second town on.
-- FAQPage JSON-LD isn't added yet. Template custom code applies to every item, so add it per page with a CMS-bound embed once the FAQ answers are final.
-- Check in the Designer that the service images use the CMS alt text (alt is set on each CMS image).
+- FAQPage JSON-LD isn't added yet. Template custom code applies to every item, so add it per page with a CMS-bound embed.
 - These are site-wide and still unconfirmed: the navbar "Limited spots this month" banner, the testimonial line "5.0 — based on 180+ verified reviews", and "Kelowna's most trusted" in Section Contact (hidden on Osoyoos, still shown elsewhere).
-- Publishing the site pushes **all** of these template changes live, so wait until the brackets are cleared.
