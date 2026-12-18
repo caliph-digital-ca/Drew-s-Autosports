@@ -37,3 +37,31 @@ Every unconfirmed value is wrapped in `<span class="tbc">[…]</span>` and shows
 | Later | Warranty years per package and financing FAQ, only once Drew confirms |
 
 NAP block must match the Google Business Profile exactly: Drew's Autosports · Unit 19 - 2550 Acland Rd, Kelowna, BC V1X 7L4 · (778) 562-5004 · Open 7 days, by appointment only.
+
+## Webflow implementation (Locations CMS template)
+
+The draft is also built in Webflow on the shared **Locations Template**. It is staged in the Designer and has **not been published**. Backup taken first: "Before Osoyoos location page rebuild (Dec 18, 2026)".
+
+### How it works
+Two new Switch fields on each Locations item control the layout:
+
+| Field | Osoyoos | Other 7 locations |
+|---|---|---|
+| Use custom page | on | off |
+| Show shared sections | off | on |
+
+- **Custom page on** shows: hero location line + "Call or Text" hero button, *Custom: Location services* (5 image/copy rows), *Custom: Booking + trust*, *Custom: FAQ + related + CTA* (after testimonials).
+- **Shared sections on** shows the existing hero stats, the "View Our Services" button, Section Contact (now inside a wrapper so it can be hidden), the shared About and Services sections.
+- The "From the Shop" gallery and testimonials still show on every page.
+- SEO title and description now come from the new **Meta title** and **Meta description** fields. The other locations keep "{Name} Ceramic Coating" and their existing description, so they look the same as before.
+- Fixed for every location: the hero "Get a Free Quote" button had no link and now goes to `/freequote`.
+
+To give another town the new layout, fill its service, booking, trust, FAQ and related fields and switch it over.
+
+### Still to do in Webflow before publishing
+- Resolve every `[bracket]` in the Osoyoos CMS fields: hero location line, service 4 body (self-healing), service 5 body and price ($75/ft?), booking body ([X days]), FAQ body ([2 hours], [X days], mobile installs).
+- The CTA heading "Ready to protect your vehicle from the Osoyoos sun?" is static text. It only shows on custom pages, so make it a CMS field before turning a second town on.
+- FAQPage JSON-LD isn't added yet. Template custom code applies to every item, so add it per page with a CMS-bound embed once the FAQ answers are final.
+- Check in the Designer that the service images use the CMS alt text (alt is set on each CMS image).
+- These are site-wide and still unconfirmed: the navbar "Limited spots this month" banner, the testimonial line "5.0 — based on 180+ verified reviews", and "Kelowna's most trusted" in Section Contact (hidden on Osoyoos, still shown elsewhere).
+- Publishing the site pushes **all** of these template changes live, so wait until the brackets are cleared.
