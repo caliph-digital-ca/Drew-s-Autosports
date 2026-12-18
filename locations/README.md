@@ -72,4 +72,5 @@ Before publishing, each unconfirmed fact was taken out of the copy rather than g
 ### Still open
 - The CTA heading "Ready to protect your vehicle from the Osoyoos sun?" is static text. It only shows on custom pages, so make it a CMS field before turning a second town on.
 - FAQPage JSON-LD isn't added yet. Template custom code applies to every item, so add it per page with a CMS-bound embed.
-- These are site-wide and still unconfirmed: the navbar "Limited spots this month" banner, the testimonial line "5.0 — based on 180+ verified reviews", and "Kelowna's most trusted" in Section Contact (hidden on Osoyoos, still shown elsewhere).
+- Hidden site-wide on Dec 18, 2026 until Drew confirms: the navbar "Now booking — Limited spots this month" banner (desktop and tablet) and the testimonial line "5.0 — based on 180+ verified reviews". Both are switched off, not deleted, so they're easy to turn back on.
+- Still live on the other location pages: "Kelowna's most trusted" in Section Contact and the "decade" descriptions.
