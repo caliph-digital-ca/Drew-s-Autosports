@@ -57,6 +57,14 @@ Left out until Drew confirms: the [45 minutes] drive time, [X days] job lengths,
 
 Template fix on Dec 21, 2026: the hero H1 was a fixed 80px on phones, so "SUMMERLAND" ran past the screen edge. The custom-page CSS embed now sets `.heading_hero` to `clamp(2.75rem, 14vw, 5rem)` below 480px. It only loads on custom location pages, so other pages are unchanged.
 
+## naramata.html — `/locations/naramata` (draft copy, built and published Dec 21, 2026)
+
+Same layout. Title "Ceramic Coating & PPF in Naramata | Drew's Autosports"; meta description "Ceramic coating, PPF and boat detailing for Naramata vehicles and boats. Protection from lake sun and Naramata Road gravel. Free quote in 24 hours." (147 chars); H1 "Ceramic Coating & PPF for Naramata"; FAQ H2 "Questions from Naramata customers"; final CTA "Ready to protect your vehicle or boat?". Related: Summerland, Peachland, Oliver, Kelowna.
+
+Photos: green Lamborghini (ceramic coating), teal paint close-up (paint correction), GMC Yukon (auto detailing), red Ferrari front end (PPF), boat on trailer (boats). The Ferrari badge close-up and the Mustang front were tried first and swapped out: the badge image has a built-in black border and the Mustang was too dark on the page.
+
+Left out until Drew confirms: the [1 hour] drive time (FAQ now says "reached via Penticton and Highway 97"), [X days] job lengths, stats strip, pasted reviews, map embed and the $75 note. Hero location line and small print left out as on the other pages.
+
 ## Webflow implementation (Locations CMS template)
 
 The draft is also built in Webflow on the shared **Locations Template**. **Published on Dec 18, 2026** (full-site publish to drewsautosports.com and www). Backup taken first: "Before Osoyoos location page rebuild (Dec 18, 2026)".
@@ -64,7 +72,7 @@ The draft is also built in Webflow on the shared **Locations Template**. **Publi
 ### How it works
 Two new Switch fields on each Locations item control the layout:
 
-| Field | Osoyoos, Oliver, Summerland | Other 5 locations |
+| Field | Osoyoos, Oliver, Summerland, Naramata | Other 4 locations |
 |---|---|---|
 | Use custom page | on | off |
 | Show shared sections | off | on |
