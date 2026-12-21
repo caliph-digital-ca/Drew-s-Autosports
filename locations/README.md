@@ -47,6 +47,16 @@ Same layout as Osoyoos, from the Oliver draft. Title "Ceramic Coating & PPF for 
 
 Left out of the published page, as on Osoyoos: the hero location line and small print, the [1.5 hours] drive time, the [X days] job lengths, the unconfirmed stats strip, the placeholder reviews (replaced by a "Read all our Google reviews" link), the map embed (a Google Maps directions link instead), and the "[Confirm with Drew]" note on the $75 price. "Looks right" in the hero was changed to "looks good". Same facts to confirm as the Osoyoos list below; drive time for Oliver is the draft's 1.5 hours.
 
+## summerland.html — `/locations/summerland` (draft copy, built and published Dec 21, 2026)
+
+Same layout. Title "Ceramic Coating & PPF for Summerland Drivers | Drew's Autosports"; meta description "Ceramic coating, PPF and detailing for Summerland cars, trucks and boats. Protection for lakeside sun and Highway 97 rock chips. Free quote in 24 hours." (153 chars); H1 "Ceramic Coating & PPF for Summerland Drivers"; final CTA "Ready to protect your vehicle?". Booking H2 "A short drive, and we make it easy". Related: Peachland, Naramata, Oliver, Kelowna.
+
+Different service photos from Osoyoos and Oliver (all existing site assets): white Porsche 911 (ceramic coating), red Ferrari (paint correction), technician detailing a red car (auto detailing), white Camaro front end (PPF), black boat stern (boats). The boat photo is small (388 px wide); replace it when a larger boat photo is available.
+
+Left out until Drew confirms: the [45 minutes] drive time, [X days] job lengths, stats strip, pasted reviews, map embed and the $75 note. Hero location line and small print left out as on the other pages.
+
+Template fix on Dec 21, 2026: the hero H1 was a fixed 80px on phones, so "SUMMERLAND" ran past the screen edge. The custom-page CSS embed now sets `.heading_hero` to `clamp(2.75rem, 14vw, 5rem)` below 480px. It only loads on custom location pages, so other pages are unchanged.
+
 ## Webflow implementation (Locations CMS template)
 
 The draft is also built in Webflow on the shared **Locations Template**. **Published on Dec 18, 2026** (full-site publish to drewsautosports.com and www). Backup taken first: "Before Osoyoos location page rebuild (Dec 18, 2026)".
@@ -54,7 +64,7 @@ The draft is also built in Webflow on the shared **Locations Template**. **Publi
 ### How it works
 Two new Switch fields on each Locations item control the layout:
 
-| Field | Osoyoos, Oliver | Other 6 locations |
+| Field | Osoyoos, Oliver, Summerland | Other 5 locations |
 |---|---|---|
 | Use custom page | on | off |
 | Show shared sections | off | on |
