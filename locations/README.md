@@ -96,6 +96,20 @@ Photos: white Porsche 911 (ceramic coating), teal paint close-up (paint correcti
 
 Left out until Drew confirms: the [45 minutes] drive time, [X days] job lengths, stats strip, pasted reviews, map embed and the $75 note. Hero location line and small print left out as on the other pages.
 
+## kelowna.html — `/locations/kelowna` (draft copy, built and published Dec 21, 2026)
+
+Same layout, now on the Kelowna item too (it was the last one on the old shared layout). Title "PPF, Detailing & Ceramic Coating in Kelowna | Drew's Autosports"; H1 "Ceramic Coating, PPF & Detailing in Kelowna"; eyebrow "Our Kelowna studio"; booking H2 "Visit our Kelowna studio"; final CTA "Ready to book your vehicle in?". The ceramic coating section is kept short and links to the homepage and the cost article. Related: "Areas we serve" links all seven towns; Helpful reading adds "Best Ceramic Coating in Kelowna: 8 Things to Check".
+
+Changed from the draft:
+- Meta description says "our Acland Rd studio" instead of "our Rutland studio" (the draft asks to confirm whether Acland Rd is described as Rutland).
+- The Webflow hero has no Get Directions button, so the directions link is in the booking section ("Find us", Google Maps). The repo copy has Get Directions in the booking card and the final CTA.
+
+Photos: green Lamborghini, teal paint close-up, technician detailing a red car, white Camaro front end, boat on trailer.
+
+Left out until Drew confirms: the hero location line with [10–20 minutes], the neighbourhood drive-time table (Rutland, Glenmore, Downtown, Mission, West Kelowna), [X days] job lengths, stats strip, pasted reviews and the map embed (Webflow).
+
+Switching Kelowna to the custom layout also hides the shared sections there, including Section Contact ("Kelowna's most trusted"), which no longer shows on any location page.
+
 ## Webflow implementation (Locations CMS template)
 
 The draft is also built in Webflow on the shared **Locations Template**. **Published on Dec 18, 2026** (full-site publish to drewsautosports.com and www). Backup taken first: "Before Osoyoos location page rebuild (Dec 18, 2026)".
@@ -103,10 +117,10 @@ The draft is also built in Webflow on the shared **Locations Template**. **Publi
 ### How it works
 Two new Switch fields on each Locations item control the layout:
 
-| Field | Osoyoos, Oliver, Summerland, Naramata, Peachland, Lake Country, Vernon | Kelowna |
-|---|---|---|
-| Use custom page | on | off |
-| Show shared sections | off | on |
+| Field | All eight towns (Osoyoos, Oliver, Summerland, Naramata, Peachland, Lake Country, Vernon, Kelowna) |
+|---|---|
+| Use custom page | on |
+| Show shared sections | off |
 
 - **Custom page on** shows: hero location line + "Call or Text" hero button, *Custom: Location services* (5 image/copy rows), *Custom: Booking + trust*, *Custom: FAQ + related + CTA* (after testimonials).
 - **Shared sections on** shows the existing hero stats, the "View Our Services" button, Section Contact (now inside a wrapper so it can be hidden), the shared About and Services sections.
@@ -130,4 +144,4 @@ Before publishing, each unconfirmed fact was taken out of the copy rather than g
 ### Still open
 - FAQPage JSON-LD isn't added yet. Template custom code applies to every item, so add it per page with a CMS-bound embed.
 - Hidden site-wide on Dec 18, 2026 until Drew confirms: the navbar "Now booking — Limited spots this month" banner (desktop and tablet) and the testimonial line "5.0 — based on 180+ verified reviews". Both are switched off, not deleted, so they're easy to turn back on.
-- Still live on the other location pages: "Kelowna's most trusted" in Section Contact and the "decade" descriptions.
+- Section Contact ("Kelowna's most trusted") is no longer shown on any location page now that all eight use the custom layout. Check other pages for the "decade" descriptions.
