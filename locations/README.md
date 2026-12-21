@@ -65,6 +65,14 @@ Photos: green Lamborghini (ceramic coating), teal paint close-up (paint correcti
 
 Left out until Drew confirms: the [1 hour] drive time (FAQ now says "reached via Penticton and Highway 97"), [X days] job lengths, stats strip, pasted reviews, map embed and the $75 note. Hero location line and small print left out as on the other pages.
 
+## peachland.html — `/locations/peachland` (draft copy, built and published Dec 21, 2026)
+
+Same layout. Title "Ceramic Coating & PPF for Peachland Drivers | Drew's Autosports"; meta description "Ceramic coating, PPF and detailing for Peachland cars, trucks and boats. Protection from lakeside sun and Highway 97 rock chips. Free quote in 24 hours." (152 chars); H1 "Ceramic Coating & PPF for Peachland Drivers"; booking H2 "A short drive, and we make it easy"; final CTA "Ready to protect your vehicle?". Related: Summerland, Kelowna, Naramata.
+
+Photos: white Porsche 911 (ceramic coating), red Ferrari (paint correction), GMC Yukon (auto detailing), black Porsche on the highway (PPF), boat on trailer (boats).
+
+Left out until Drew confirms: the [30 minutes] drive time, [X days] job lengths, stats strip, pasted reviews, map embed and the $75 note. Hero location line and small print left out as on the other pages.
+
 ## Webflow implementation (Locations CMS template)
 
 The draft is also built in Webflow on the shared **Locations Template**. **Published on Dec 18, 2026** (full-site publish to drewsautosports.com and www). Backup taken first: "Before Osoyoos location page rebuild (Dec 18, 2026)".
@@ -72,7 +80,7 @@ The draft is also built in Webflow on the shared **Locations Template**. **Publi
 ### How it works
 Two new Switch fields on each Locations item control the layout:
 
-| Field | Osoyoos, Oliver, Summerland, Naramata | Other 4 locations |
+| Field | Osoyoos, Oliver, Summerland, Naramata, Peachland | Kelowna, Vernon, Lake Country |
 |---|---|---|
 | Use custom page | on | off |
 | Show shared sections | off | on |
