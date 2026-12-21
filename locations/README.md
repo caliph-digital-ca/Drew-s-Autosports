@@ -41,6 +41,12 @@ Every unconfirmed value is wrapped in `<span class="tbc">[…]</span>` and shows
 
 NAP block must match the Google Business Profile exactly: Drew's Autosports · Unit 19 - 2550 Acland Rd, Kelowna, BC V1X 7L4 · (778) 562-5004 · Open 7 days, by appointment only.
 
+## oliver.html — `/locations/oliver` (draft copy, built and published Dec 21, 2026)
+
+Same layout as Osoyoos, from the Oliver draft. Title "Ceramic Coating & PPF for Oliver Drivers | Drew's Autosports"; meta description "Ceramic coating, PPF and detailing for Oliver cars, trucks and boats. Protection built for South Okanagan sun and vineyard dust. Free quote in 24 hours." (152 chars); H1 "Ceramic Coating & PPF for Oliver Drivers". Service H2s use the "[service] in Oliver" form.
+
+Left out of the published page, as on Osoyoos: the hero location line and small print, the [1.5 hours] drive time, the [X days] job lengths, the unconfirmed stats strip, the placeholder reviews (replaced by a "Read all our Google reviews" link), the map embed (a Google Maps directions link instead), and the "[Confirm with Drew]" note on the $75 price. "Looks right" in the hero was changed to "looks good". Same facts to confirm as the Osoyoos list below; drive time for Oliver is the draft's 1.5 hours.
+
 ## Webflow implementation (Locations CMS template)
 
 The draft is also built in Webflow on the shared **Locations Template**. **Published on Dec 18, 2026** (full-site publish to drewsautosports.com and www). Backup taken first: "Before Osoyoos location page rebuild (Dec 18, 2026)".
@@ -48,7 +54,7 @@ The draft is also built in Webflow on the shared **Locations Template**. **Publi
 ### How it works
 Two new Switch fields on each Locations item control the layout:
 
-| Field | Osoyoos | Other 7 locations |
+| Field | Osoyoos, Oliver | Other 6 locations |
 |---|---|---|
 | Use custom page | on | off |
 | Show shared sections | off | on |
@@ -59,7 +65,7 @@ Two new Switch fields on each Locations item control the layout:
 - SEO title and description now come from the new **Meta title** and **Meta description** fields. The other locations keep "{Name} Ceramic Coating" and their existing description, so they look the same as before.
 - Fixed for every location: the hero "Get a Free Quote" button had no link and now goes to `/freequote`.
 
-To give another town the new layout, fill its service, booking, trust, FAQ and related fields and switch it over.
+To give another town the new layout, fill its service, booking, trust, FAQ, related and **CTA Heading** fields and switch it over. The final CTA heading is bound to the CTA Heading field (added Dec 21, 2026), so it names each town.
 
 ### Published wording (brackets removed, not confirmed)
 Before publishing, each unconfirmed fact was taken out of the copy rather than guessed:
@@ -73,7 +79,6 @@ Before publishing, each unconfirmed fact was taken out of the copy rather than g
 | [no mobile installs] (FAQ) | removed | add the line if confirmed |
 
 ### Still open
-- The CTA heading "Ready to protect your vehicle from the Osoyoos sun?" is static text. It only shows on custom pages, so make it a CMS field before turning a second town on.
 - FAQPage JSON-LD isn't added yet. Template custom code applies to every item, so add it per page with a CMS-bound embed.
 - Hidden site-wide on Dec 18, 2026 until Drew confirms: the navbar "Now booking — Limited spots this month" banner (desktop and tablet) and the testimonial line "5.0 — based on 180+ verified reviews". Both are switched off, not deleted, so they're easy to turn back on.
 - Still live on the other location pages: "Kelowna's most trusted" in Section Contact and the "decade" descriptions.
