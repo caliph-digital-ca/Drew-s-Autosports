@@ -86,6 +86,16 @@ Photos: green Lamborghini, teal paint close-up, technician detailing a red car, 
 
 Template change on Dec 21, 2026: the shared closing paragraph now ends "…so you can plan your drop-off." instead of "…plan the trip up Highway 97", which was wrong for Lake Country (south to Kelowna). This applies to every custom page.
 
+## vernon.html — `/locations/vernon` (draft copy, built and published Dec 21, 2026)
+
+Same layout. Title "Ceramic Coating & PPF for Vernon Drivers | Drew's Autosports"; meta description "Ceramic coating, PPF and detailing for Vernon cars, trucks and boats. Protection from winter road salt, sand and summer sun. Free quote in 24 hours." (150 chars); H1 "Ceramic Coating & PPF for Vernon Drivers"; eyebrow "Serving Vernon & the North Okanagan"; final CTA "Ready to protect your vehicle year-round?". Related: Lake Country, Kelowna.
+
+Helpful reading: the draft's "How to Maintain Your Ceramic Coating (once published)" is already live at `/blog/ceramic-coating-maintenance`, so it's linked in Helpful reading and in the road-salt FAQ answer.
+
+Photos: white Porsche 911 (ceramic coating), teal paint close-up (paint correction), GMC Yukon (auto detailing), red Ferrari front end (PPF), boat on trailer (boats).
+
+Left out until Drew confirms: the [45 minutes] drive time, [X days] job lengths, stats strip, pasted reviews, map embed and the $75 note. Hero location line and small print left out as on the other pages.
+
 ## Webflow implementation (Locations CMS template)
 
 The draft is also built in Webflow on the shared **Locations Template**. **Published on Dec 18, 2026** (full-site publish to drewsautosports.com and www). Backup taken first: "Before Osoyoos location page rebuild (Dec 18, 2026)".
@@ -93,7 +103,7 @@ The draft is also built in Webflow on the shared **Locations Template**. **Publi
 ### How it works
 Two new Switch fields on each Locations item control the layout:
 
-| Field | Osoyoos, Oliver, Summerland, Naramata, Peachland, Lake Country | Kelowna, Vernon |
+| Field | Osoyoos, Oliver, Summerland, Naramata, Peachland, Lake Country, Vernon | Kelowna |
 |---|---|---|
 | Use custom page | on | off |
 | Show shared sections | off | on |
