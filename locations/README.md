@@ -73,6 +73,19 @@ Photos: white Porsche 911 (ceramic coating), red Ferrari (paint correction), GMC
 
 Left out until Drew confirms: the [30 minutes] drive time, [X days] job lengths, stats strip, pasted reviews, map embed and the $75 note. Hero location line and small print left out as on the other pages.
 
+## lake-country.html — `/locations/lake-country` (draft copy, built and published Dec 21, 2026)
+
+Same layout. Title "Ceramic Coating & PPF in Lake Country | Drew's Autosports"; H1 "Ceramic Coating & PPF for Lake Country Drivers"; final CTA "Ready to protect your vehicle?". Related: Kelowna, Vernon.
+
+Changed from the draft because they state the unconfirmed [20 minutes] drive time:
+- Meta description: "…cars, trucks and boats, from Winfield to Oyama. Free quote in 24 hours." (the draft had "20 minutes from Winfield").
+- Booking H2: "A short drive down the highway" (draft: "Twenty minutes down the highway"). The intro says the studio is "a short drive south on Highway 97"; the draft's "one of the closest on your side of town" was left out as an unverified claim.
+- FAQ "Can I drop my car off on the way to work?" ends at "Let us know your timing when you book." (earliest drop-off time not confirmed).
+
+Photos: green Lamborghini, teal paint close-up, technician detailing a red car, white Camaro front end, boat on trailer.
+
+Template change on Dec 21, 2026: the shared closing paragraph now ends "…so you can plan your drop-off." instead of "…plan the trip up Highway 97", which was wrong for Lake Country (south to Kelowna). This applies to every custom page.
+
 ## Webflow implementation (Locations CMS template)
 
 The draft is also built in Webflow on the shared **Locations Template**. **Published on Dec 18, 2026** (full-site publish to drewsautosports.com and www). Backup taken first: "Before Osoyoos location page rebuild (Dec 18, 2026)".
@@ -80,7 +93,7 @@ The draft is also built in Webflow on the shared **Locations Template**. **Publi
 ### How it works
 Two new Switch fields on each Locations item control the layout:
 
-| Field | Osoyoos, Oliver, Summerland, Naramata, Peachland | Kelowna, Vernon, Lake Country |
+| Field | Osoyoos, Oliver, Summerland, Naramata, Peachland, Lake Country | Kelowna, Vernon |
 |---|---|---|
 | Use custom page | on | off |
 | Show shared sections | off | on |
